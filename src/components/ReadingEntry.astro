@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import Callout from "./Callout.astro";
 
 interface Props {
     entry: CollectionEntry<"reading">;
@@ -34,7 +35,7 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
         {domain} · {entry.data.type}
     </p>
     <div class="prose prose-sm max-w-none prose-p:my-1 prose-blockquote:my-2 prose-a:text-secondary prose-a:no-underline">
-        <Content />
+        <Content components={{ Callout }} />
     </div>
     {entry.data.tags.length > 0 && (
         <p class="text-muted text-xs font-mono">

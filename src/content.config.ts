@@ -21,7 +21,7 @@ const blog = defineCollection({
 
 const reading = defineCollection({
   loader: glob({
-    pattern: "**/*.md",
+    pattern: "**/*.{md,mdx}",
     base: "./src/data/reading",
   }),
   schema: z.object({
