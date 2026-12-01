@@ -3,7 +3,7 @@ title: Be Impatient
 url: https://www.benkuhn.net/impatient/
 date: 2026-11-15
 type: article
-tags: [work]
+tags: [career]
 ---
 
 Insightful account on why being impatient is actually good because it strongly points to **"yearning for results"**.
