@@ -1,6 +1,5 @@
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
-import { githubContributionsLoader } from "./loaders/github-contributions-loader";
 
 const blog = defineCollection({
   loader: glob({
@@ -66,24 +65,9 @@ const projects = defineCollection({
   })
 })
 
-const githubContributions = defineCollection({
-  loader: githubContributionsLoader(),
-  schema: z.object({
-    totalContributions: z.number(),
-    weeks: z.array(z.object({
-      contributionDays: z.array(z.object({
-        date: z.string(),
-        contributionCount: z.number(),
-        color: z.string()
-      }))
-    }))
-  })
-})
-
 export const collections = {
   blog,
   reading,
   works,
-  projects,
-  githubContributions
+  projects
 };

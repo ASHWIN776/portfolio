@@ -3,14 +3,6 @@ export const getFormattedDate = (date: Date) => {
   return `${strDate[2]} ${strDate[1]} ${strDate[3]}`
 }
 
-export function getContributionLevel(count: number): number {
-  if (count === 0) return 0;
-  if (count <= 3) return 1;
-  if (count <= 6) return 2;
-  if (count <= 9) return 3;
-  return 4;
-}
-
 export function calculateDuration(start: string, end: string | undefined): string {
   const startDate = new Date(start);
   const endDate = end ? new Date(end) : new Date();
