@@ -1,35 +1,37 @@
 ---
-import { getCalloutConfig, type CalloutTypeKey } from '../utils/callout-types';
+import {
+    getCalloutConfig,
+    type CalloutType,
+    type CalloutTypeKey,
+} from "../utils/callout-types";
 
 interface Props {
-  type?: CalloutTypeKey | string;
-  title?: string;
-  icon?: string;
+    type?: CalloutTypeKey | string;
+    title?: string;
+    icon?: CalloutType["icon"];
 }
 
-const { type = 'note', title, icon } = Astro.props;
+const { type = "note", title, icon } = Astro.props;
 const config = getCalloutConfig(type);
 
 const displayTitle = title || config.defaultTitle;
-const displayIcon = icon || config.icon;
+const Icon = icon ?? config.icon;
 ---
 
 <div
-  class={`my-4 rounded-md p-4 ${config.bgClass}`}
-  role="note"
-  aria-label={`${config.defaultTitle} callout`}
+    class={`my-4 rounded-md p-4 ${config.bgClass}`}
+    role="note"
+    aria-label={`${config.defaultTitle} callout`}
 >
-  <div class="flex items-start gap-x-3">
-    <div class="flex-shrink-0 text-xl leading-none pt-0.5" aria-hidden="true">
-      {displayIcon}
+    <div
+        class={`flex items-center gap-x-2 mb-2 font-semibold ${config.textClass}`}
+    >
+        <span class="flex-shrink-0 inline-flex" aria-hidden="true">
+            <Icon class="size-4" stroke-width={2.25} />
+        </span>
+        <span>{displayTitle}</span>
     </div>
-    <div class="flex-1">
-      <div class={`font-semibold mb-2 ${config.textClass}`}>
-        {displayTitle}
-      </div>
-      <div class="text-subtle prose max-w-none [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&_pre]:my-3 [&_ul]:my-2 [&_ol]:my-2 [&_li]:my-1">
+    <div class="text-subtle prose max-w-none [&>p:first-child]:mt-0 [&>p:last-child]:mb-0 [&_pre]:my-3 [&_ul]:my-2 [&_ol]:my-2 [&_li]:my-1">
         <slot />
-      </div>
     </div>
-  </div>
 </div>

@@ -1,66 +1,79 @@
+import {
+  Bug,
+  CircleCheck,
+  CircleX,
+  Flag,
+  Info,
+  Lightbulb,
+  OctagonAlert,
+  ScrollText,
+  TriangleAlert,
+  type AstroComponent,
+} from '@lucide/astro';
+
 export interface CalloutType {
   defaultTitle: string;
   bgClass: string;
   textClass: string;
-  icon: string;
+  icon: AstroComponent;
 }
 
 export const calloutTypes = {
   note: {
     defaultTitle: 'Note',
     bgClass: 'bg-callout-note-bg',
-    textClass: 'text-[var(--color-callout-note-text)]',
-    icon: 'ℹ️'
+    textClass: 'text-callout-note-text',
+    icon: Info,
   },
   tip: {
     defaultTitle: 'Tip',
     bgClass: 'bg-callout-tip-bg',
-    textClass: 'text-[var(--color-callout-tip-text)]',
-    icon: '💡'
+    textClass: 'text-callout-tip-text',
+    icon: Lightbulb,
   },
   important: {
     defaultTitle: 'Important',
-    bgClass: 'bg-callout-tip-bg',
-    textClass: 'text-[var(--color-callout-tip-text)]',
-    icon: '⚡'
+    bgClass: 'bg-callout-important-bg',
+    textClass: 'text-callout-important-text',
+    icon: Flag,
   },
   warning: {
     defaultTitle: 'Warning',
     bgClass: 'bg-callout-warning-bg',
-    textClass: 'text-[var(--color-callout-warning-text)]',
-    icon: '⚠️'
+    textClass: 'text-callout-warning-text',
+    icon: TriangleAlert,
   },
   danger: {
     defaultTitle: 'Danger',
-    bgClass: 'bg-callout-danger-bg)]',
-    textClass: 'text-[var(--color-callout-danger-text)]',
-    icon: '🚨'
+    bgClass: 'bg-callout-danger-bg',
+    textClass: 'text-callout-danger-text',
+    icon: OctagonAlert,
   },
   error: {
     defaultTitle: 'Error',
-    bgClass: 'bg-[var(--color-callout-danger-bg)]',
-    textClass: 'text-[var(--color-callout-danger-text)]',
-    icon: '❌'
+    bgClass: 'bg-callout-danger-bg',
+    textClass: 'text-callout-danger-text',
+    icon: CircleX,
   },
   success: {
     defaultTitle: 'Success',
-    bgClass: 'bg-[var(--color-callout-success-bg)]',
-    textClass: 'text-[var(--color-callout-success-text)]',
-    icon: '✅'
+    bgClass: 'bg-callout-success-bg',
+    textClass: 'text-callout-success-text',
+    icon: CircleCheck,
   },
   bug: {
     defaultTitle: 'Bug',
-    bgClass: 'bg-[var(--color-callout-bug-bg)]',
-    textClass: 'text-[var(--color-callout-bug-text)]',
-    icon: '🐛'
+    bgClass: 'bg-callout-bug-bg',
+    textClass: 'text-callout-bug-text',
+    icon: Bug,
   },
   summary: {
     defaultTitle: 'Summary',
-    bgClass: 'bg-[var(--color-callout-summary-bg)]',
-    textClass: 'text-[var(--color-callout-summary-text)]',
-    icon: '📋'
+    bgClass: 'bg-callout-summary-bg',
+    textClass: 'text-callout-summary-text',
+    icon: ScrollText,
   },
-} as const;
+} satisfies Record<string, CalloutType>;
 
 export type CalloutTypeKey = keyof typeof calloutTypes;
 

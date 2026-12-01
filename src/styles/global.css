@@ -31,6 +31,9 @@
   --color-callout-tip-bg: rgb(20 83 45 / 0.1);
   --color-callout-tip-text: #15803d;
 
+  --color-callout-important-bg: rgb(76 29 149 / 0.1);
+  --color-callout-important-text: #7c3aed;
+
   --color-callout-warning-bg: rgb(113 63 18 / 0.1);
   --color-callout-warning-text: #a16207;
 
@@ -75,6 +78,9 @@ html.dark {
 
   --color-callout-tip-bg: rgb(20 83 45 / 0.3);
   --color-callout-tip-text: #86efac;
+
+  --color-callout-important-bg: rgb(76 29 149 / 0.3);
+  --color-callout-important-text: #c4b5fd;
 
   --color-callout-warning-bg: rgb(113 63 18 / 0.3);
   --color-callout-warning-text: #fde047;
