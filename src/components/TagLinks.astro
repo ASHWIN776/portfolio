@@ -1,0 +1,23 @@
+---
+import { tagToSlug } from "../utils/tags";
+
+interface Props {
+  tags: string[];
+  basePath: string;
+}
+
+const { tags, basePath } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <p class="text-muted text-xs font-mono flex flex-wrap gap-x-2">
+    {tags.map((tag) => (
+      <a
+        href={`${basePath}/tags/${tagToSlug(tag)}`}
+        class="hover:text-secondary transition-colors duration-200"
+      >
+        #{tag}
+      </a>
+    ))}
+  </p>
+)}

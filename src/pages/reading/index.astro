@@ -1,0 +1,13 @@
+---
+import ReadingListLayout from "../../layouts/ReadingListLayout.astro";
+import { getCollection } from "astro:content";
+import { getAllTags } from "../../utils/tags";
+
+const entries = (await getCollection("reading")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const { tags } = await getAllTags("reading");
+---
+
+<ReadingListLayout entries={entries} allTags={tags} activeTag={null} />

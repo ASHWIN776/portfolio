@@ -1,10 +1,12 @@
 ---
-import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import ReadingEntry from "./ReadingEntry.astro";
 
-const entries = (await getCollection("reading")).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+interface Props {
+    entries: CollectionEntry<"reading">[];
+}
+
+const { entries } = Astro.props;
 ---
 
 <div class="flex flex-col divide-y divide-hr *:py-6 *:first:pt-0 *:last:pb-0">

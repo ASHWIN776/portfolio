@@ -1,0 +1,25 @@
+---
+import ReadingListLayout from "../../../layouts/ReadingListLayout.astro";
+import { getCollection } from "astro:content";
+import { tagToSlug, getAllTags } from "../../../utils/tags";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("reading");
+  const { tags } = await getAllTags("reading");
+
+  return tags.map((tag) => {
+    const filtered = entries
+      .filter((entry) => entry.data.tags.includes(tag))
+      .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+    return {
+      params: { tag: tagToSlug(tag) },
+      props: { entries: filtered, tagName: tag, allTags: tags },
+    };
+  });
+}
+
+const { entries, tagName, allTags } = Astro.props;
+---
+
+<ReadingListLayout entries={entries} allTags={allTags} activeTag={tagName} />

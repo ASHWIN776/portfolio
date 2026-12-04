@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import ReadingList from "../components/ReadingList.astro";
+import TagSidebar from "../components/TagSidebar.astro";
+import MobileTagFilter from "../components/MobileTagFilter.astro";
+
+interface Props {
+  entries: CollectionEntry<"reading">[];
+  allTags: string[];
+  activeTag: string | null;
+}
+
+const { entries, allTags, activeTag } = Astro.props;
+const pageTitle = activeTag ? `Tag: ${activeTag}` : "Reading";
+---
+
+<BaseLayout pageTitle="Reading" wideLayout={true}>
+  <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr_250px] gap-8 grow">
+    <TagSidebar tags={allTags} activeTag={activeTag} basePath="/reading" allLabel="all reading" />
+
+    <div class="flex flex-col gap-y-8 max-w-[640px] mx-auto w-full">
+      <div class="flex flex-col gap-y-4">
+        <h2 class="text-2xl">{pageTitle}</h2>
+        <p class="text-sm text-subtle">
+          Things I've read, and what I think about them.
+        </p>
+      </div>
+      <MobileTagFilter tags={allTags} activeTag={activeTag} basePath="/reading" allLabel="all reading" />
+      <ReadingList entries={entries} />
+    </div>
+
+    <div class="hidden lg:block"></div>
+  </div>
+</BaseLayout>

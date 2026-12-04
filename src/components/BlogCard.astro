@@ -1,5 +1,6 @@
 ---
 import { getFormattedDate } from "../utils/helpers.ts"
+import TagLinks from "./TagLinks.astro"
 
 const { blog } = Astro.props
 ---
@@ -14,4 +15,5 @@ const { blog } = Astro.props
   </div>
 
   <p class="text-sm text-subtle">{blog.oneLiner}</p>
+  <TagLinks tags={blog.tags ?? []} basePath="/blog" />
 </div>

@@ -27,7 +27,7 @@ const reading = defineCollection({
     title: z.string(),
     url: z.string().url(),
     date: z.date(),
-    type: z.enum(['article', 'book', 'paper', 'video']).default('article'),
+    type: z.enum(['article', 'book', 'paper', 'video', 'podcast']).default('article'),
     tags: z.array(z.string()).default([]),
   })
 })

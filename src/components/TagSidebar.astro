@@ -4,9 +4,11 @@ import { tagToSlug } from "../utils/tags";
 interface Props {
   tags: string[];
   activeTag: string | null;
+  basePath?: string;
+  allLabel?: string;
 }
 
-const { tags, activeTag } = Astro.props;
+const { tags, activeTag, basePath = "/blog", allLabel = "all blogs" } = Astro.props;
 ---
 
 <aside class="hidden lg:block">
@@ -15,18 +17,18 @@ const { tags, activeTag } = Astro.props;
     <ul class="flex flex-col gap-y-2 text-sm">
       <li>
         <a
-          href="/blog"
+          href={basePath}
           class={activeTag === null
             ? "text-secondary"
             : "text-subtle hover:text-secondary transition-colors duration-200"}
         >
-          all blogs
+          {allLabel}
         </a>
       </li>
       {tags.map((tag) => (
         <li>
           <a
-            href={`/blog/tags/${tagToSlug(tag)}`}
+            href={`${basePath}/tags/${tagToSlug(tag)}`}
             class={activeTag === tag
               ? "text-secondary"
               : "text-subtle hover:text-secondary transition-colors duration-200"}
