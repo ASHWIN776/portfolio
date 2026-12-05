@@ -20,7 +20,7 @@ const pageTitle = activeTag ? `Tag: ${activeTag}` : "Blog";
 
     <div class="flex flex-col gap-y-8 max-w-[640px] mx-auto w-full">
       <div class="flex flex-col gap-y-4">
-        <h2 class="text-2xl">{pageTitle}</h2>
+        <h1 class="text-2xl">{pageTitle}</h1>
       </div>
       <MobileTagFilter tags={allTags} activeTag={activeTag} />
       <div class="flex flex-col gap-y-6">

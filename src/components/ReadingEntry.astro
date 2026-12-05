@@ -20,7 +20,7 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
 
 <article id={entry.id} class="flex flex-col gap-y-2 scroll-mt-8">
     <div class="flex justify-between items-baseline gap-x-4">
-        <h3 class="text-lg">
+        <h2 class="text-xl">
             <a
                 href={entry.data.url}
                 target="_blank"
@@ -29,13 +29,13 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
             >
                 {entry.data.title}
             </a>
-        </h3>
+        </h2>
         <span class="text-muted text-xs font-mono shrink-0">{shortDate}</span>
     </div>
     <p class="text-muted text-xs font-mono -mt-1">
         {domain} · {entry.data.type}
     </p>
-    <div class="prose prose-sm max-w-none prose-p:my-1 prose-blockquote:my-2 prose-a:text-secondary prose-a:no-underline">
+    <div class="prose max-w-none prose-p:my-1 prose-blockquote:my-2">
         <Content components={{ Callout }} />
     </div>
     <TagLinks tags={entry.data.tags} basePath="/reading" />

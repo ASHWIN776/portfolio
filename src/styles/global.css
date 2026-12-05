@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme{
   /* Light mode defaults */
@@ -72,10 +72,7 @@ html.dark {
   --color-tag-bg: #ffffff;
   --color-tag-text: #000000;
 
-  /* Callout colors */
-  --color-callout-note-bg: var(--color-aside);
-  --color-callout-note-text: var(--color-primary);
-
+  /* Callout colors (note + success reuse aside/success, which already switch above) */
   --color-callout-tip-bg: rgb(20 83 45 / 0.3);
   --color-callout-tip-text: #86efac;
 
@@ -88,7 +85,6 @@ html.dark {
   --color-callout-danger-bg: rgb(76 5 25 / 0.4);
   --color-callout-danger-text: #fb464c;
 
-  --color-callout-success-bg: var(--color-success);
   --color-callout-success-text: #44cf6e;
 
   --color-callout-bug-bg: rgb(80 7 36 / 0.3);
@@ -98,54 +94,119 @@ html.dark {
   --color-callout-summary-text: #c7d2fe;
 }
 
+/*
+ * Element defaults live in the base layer so utilities (text-muted, font-sans, ...)
+ * can override them. Unlayered CSS beats every @layer rule in Tailwind v4.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-primary bg-background;
+  }
+
+  /* Preflight resets heading sizes to `inherit`; set a size with text-* where needed. */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-heading font-mono font-bold;
+  }
+}
+
+@utility link {
+  @apply text-secondary;
+}
+
+@utility secondary-link {
+  @apply text-muted hover:text-heading transition-[color];
+}
+
+@utility active-secondary-link {
+  @apply text-heading;
+}
+
+@utility author-link {
+  @apply border-b-2 border-divider transition-[border-color] hover:border-divider-bold;
+}
+
+/*
+ * Shared prose look (blog posts, reading notes, callouts).
+ * This block is emitted after @tailwindcss/typography's defaults, so equal-specificity
+ * selectors here win. Per-component `prose-*:` modifiers are emitted earlier, so don't
+ * restyle here what a component tweaks with a modifier (e.g. ReadingEntry's prose-p).
+ */
 @layer utilities {
   .prose {
     --tw-prose-body: var(--color-primary);
     --tw-prose-headings: var(--color-heading);
+    --tw-prose-lead: var(--color-subtle);
     --tw-prose-links: var(--color-secondary);
     --tw-prose-bold: var(--color-heading);
     --tw-prose-counters: var(--color-primary);
     --tw-prose-bullets: var(--color-primary);
+    --tw-prose-hr: var(--color-hr);
     --tw-prose-quotes: var(--color-primary);
     --tw-prose-quote-borders: var(--color-secondary);
-    --tw-prose-captions: var(--color-primary);
+    --tw-prose-captions: var(--color-muted);
+    --tw-prose-kbd: var(--color-heading);
+    --tw-prose-kbd-shadows: var(--color-divider);
     --tw-prose-code: var(--color-inline-code);
     --tw-prose-pre-code: var(--color-primary);
     --tw-prose-pre-bg: var(--color-code-bg);
-    --tw-prose-hr: var(--color-hr);
+    --tw-prose-th-borders: var(--color-divider);
+    --tw-prose-td-borders: var(--color-divider-soft);
   }
 
-  .prose aside {
+  /* Heading scale. The plugin leaves h4 at body size and doesn't style h5/h6 at all. */
+  .prose :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose, .not-prose *)) {
+    font-weight: 700;
+  }
+  .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.375em;
+  }
+  .prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.1875em;
+  }
+  .prose :where(h4):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.0625em;
+  }
+  .prose :where(h5, h6):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1em;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose :where(h6):not(:where(.not-prose, .not-prose *)) {
+    color: var(--color-muted);
+  }
+
+  /* Tighter lists. The default 1.25em top margin swallows the paragraph's margin. */
+  .prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 0.75em;
+    margin-bottom: 0.75em;
+  }
+  .prose :where(li):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+  }
+  /* A lead-in line ("Some learnings:") sits right above its list. */
+  .prose :where(p:has(+ ul, + ol)):not(:where(.not-prose, .not-prose *)) {
+    margin-bottom: 0.5em;
+  }
+  .prose :where(p + ul, p + ol):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 0.5em;
+  }
+
+  .prose :where(a):not(:where(.not-prose, .not-prose *)) {
+    text-decoration: none;
+  }
+
+  .prose :where(img):not(:where(.not-prose, .not-prose *)) {
+    border-radius: var(--radius-md);
+  }
+
+  .prose :where(aside):not(:where(.not-prose, .not-prose *)) {
     @apply bg-aside p-3 rounded-lg;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  @apply text-primary bg-background
-}
-
-h1, h2, h3, h4, h5, h6 {
-  @apply text-heading font-mono font-bold
-}
-
-.link{
-  @apply text-secondary;
-}
-
-.secondary-link{
-  @apply text-muted hover:text-heading transition-[color];
-}
-
-.active-secondary-link{
-  @apply text-heading;
-}
-
-.author-link{
-  @apply border-b-2 border-divider transition-[border-color] hover:border-divider-bold
 }
 
 @font-face {
@@ -153,6 +214,7 @@ h1, h2, h3, h4, h5, h6 {
   src: url("/fonts/Inter-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -160,4 +222,5 @@ h1, h2, h3, h4, h5, h6 {
   src: url("/fonts/Inter-SemiBold.woff") format("woff");
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
