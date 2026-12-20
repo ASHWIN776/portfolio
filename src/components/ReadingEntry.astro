@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import { Check, Link } from "@lucide/astro";
 import Callout from "./Callout.astro";
 import TagLinks from "./TagLinks.astro";
 
@@ -30,7 +31,19 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
                 {entry.data.title}
             </a>
         </h2>
-        <span class="text-muted text-xs font-mono shrink-0">{shortDate}</span>
+        <div class="flex items-baseline gap-x-2 shrink-0">
+            <button
+                type="button"
+                class="copy-link self-center text-muted hover:text-heading cursor-pointer"
+                data-path={`/reading#${entry.id}`}
+                aria-label="Copy link to this note"
+                title="Copy link"
+            >
+                <Link class="copy-icon size-3.5" />
+                <Check class="check-icon hidden size-3.5 text-callout-success-text" />
+            </button>
+            <span class="text-muted text-xs font-mono">{shortDate}</span>
+        </div>
     </div>
     <p class="text-muted text-xs font-mono -mt-1">
         {domain} · {entry.data.type}
@@ -40,3 +53,25 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
     </div>
     <TagLinks tags={entry.data.tags} basePath="/reading" />
 </article>
+
+<script>
+    document.addEventListener("click", async (event) => {
+        const btn = (event.target as Element).closest<HTMLButtonElement>(
+            ".copy-link",
+        );
+        if (!btn) return;
+
+        await navigator.clipboard.writeText(
+            new URL(btn.dataset.path!, location.origin).href,
+        );
+
+        const copyIcon = btn.querySelector(".copy-icon")!;
+        const checkIcon = btn.querySelector(".check-icon")!;
+        copyIcon.classList.add("hidden");
+        checkIcon.classList.remove("hidden");
+        setTimeout(() => {
+            checkIcon.classList.add("hidden");
+            copyIcon.classList.remove("hidden");
+        }, 2000);
+    });
+</script>
