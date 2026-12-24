@@ -96,11 +96,13 @@ const { frontmatter, headings = [] } = Astro.props;
         </Prose>
       </div>
 
-      <div class="text-sm text-center">
-        <span class="text-muted">
-          I'd love to hear your thoughts. Email me at <CopyEmail />
-        </span>
-      </div>
+      {frontmatter.showEmail && (
+        <div class="text-sm text-center">
+          <span class="text-muted">
+            I'd love to hear your thoughts. Email me at <CopyEmail />
+          </span>
+        </div>
+      )}
     </div>
     
     <div class="hidden lg:block"></div>

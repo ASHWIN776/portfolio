@@ -15,6 +15,7 @@ const blog = defineCollection({
     link: z.string().url().optional(),
     author: z.string().optional(),
     authorLink: z.string().url().optional(),
+    showEmail: z.boolean().default(true),
   })
 })
 
