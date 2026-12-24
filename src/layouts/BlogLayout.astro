@@ -6,10 +6,18 @@ import Prose from "../components/Prose.astro";
 import MobileToc from "../components/MobileToc.astro";
 import CopyEmail from "../components/CopyEmail.astro";
 
-const { frontmatter, headings = [] } = Astro.props;
+const { frontmatter, headings = [], slug } = Astro.props;
+const social = {
+  title: frontmatter.title,
+  description: frontmatter.oneLiner,
+  image: `/og/blog/${slug}.png`,
+  imageAlt: `${frontmatter.title}, by Ashwin Anil, marked on a timeline of all posts and reading notes`,
+  type: "article",
+  publishedTime: frontmatter.date,
+};
 ---
 
-<BaseLayout pageTitle="Blog" tabTitle={frontmatter.title} wideLayout={true}>
+<BaseLayout pageTitle="Blog" tabTitle={frontmatter.title} wideLayout={true} social={social}>
   <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr_250px] gap-8 grow">
     <aside class="hidden lg:block">
       {

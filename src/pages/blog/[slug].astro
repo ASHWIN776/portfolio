@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<BlogLayout frontmatter={post.data} headings={headings}>
+<BlogLayout frontmatter={post.data} headings={headings} slug={post.id}>
   <Content components={{ Callout }} />
 </BlogLayout>
 

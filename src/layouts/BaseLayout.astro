@@ -2,9 +2,10 @@
 import "../styles/global.css"
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
+import SocialMeta from "../components/SocialMeta.astro"
 import { ClientRouter } from "astro:transitions"
 
-const { pageTitle, wideLayout = false } = Astro.props
+const { pageTitle, wideLayout = false, social } = Astro.props
 ---
 <html lang="en">
 	<head>
@@ -13,6 +14,7 @@ const { pageTitle, wideLayout = false } = Astro.props
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{`Ashwin's ${pageTitle}`}</title>
+		{social && <SocialMeta {...social} />}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title="Ashwin's Blog" href={new URL("rss.xml", Astro.site)} />
 		<script is:inline>

@@ -13,9 +13,15 @@ interface Props {
 
 const { entries, allTags, activeTag } = Astro.props;
 const pageTitle = activeTag ? `Tag: ${activeTag}` : "Reading";
+const social = {
+  title: activeTag ? `Reading: ${activeTag}` : "Reading",
+  description: "Things I've read, and what I think about them.",
+  image: "/og/reading.png",
+  imageAlt: "Ashwin Anil's latest reading, above a timeline of posts and reading notes",
+};
 ---
 
-<BaseLayout pageTitle="Reading" wideLayout={true}>
+<BaseLayout pageTitle="Reading" wideLayout={true} social={social}>
   <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr_250px] gap-8 grow">
     <TagSidebar tags={allTags} activeTag={activeTag} basePath="/reading" allLabel="all reading" />
 
