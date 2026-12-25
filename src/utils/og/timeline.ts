@@ -35,7 +35,6 @@ const formatDate = (date: Date) => {
   return `${String(date.getUTCDate()).padStart(2, "0")} ${month} ${date.getUTCFullYear()}`;
 };
 
-/** Counts the words a reader sees, code included, without the markdown around them. */
 export const countWords = (markdown = "") =>
   markdown
     .replace(/^import\s.+$/gm, "")
@@ -63,13 +62,11 @@ function spread(xs: number[]) {
       }
     }
   }
-  // Keep the newest entries inside the axis
   let limit = RIGHT - BAR_WIDTH / 2;
   for (let i = out.length - 1; i >= 0 && out[i] > limit; i--, limit -= gap) out[i] = limit;
   return out;
 }
 
-/** Draws the axis with a bar for every entry, and says where each bar landed. */
 function drawTimeline(entries: Entry[], isActive: (entry: Entry) => boolean) {
   const sorted = [...entries].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
   const first = sorted[0].data.date;
@@ -91,7 +88,6 @@ function drawTimeline(entries: Entry[], isActive: (entry: Entry) => boolean) {
 
   const xs = spread(sorted.map((entry) => toX(entry.data.date.getTime())));
   const bars = sorted.map((entry, i) => ({ entry, x: xs[i], active: isActive(entry) }));
-  // Active bars go last so they sit on top
   for (const { entry, x, active } of bars.sort((a, b) => Number(a.active) - Number(b.active))) {
     const height = barHeight(entry);
     svg += rect(x - BAR_WIDTH / 2, BASELINE - height, BAR_WIDTH, height, active ? color.accent : color.bar);
@@ -122,7 +118,6 @@ export async function renderPostImage(post: CollectionEntry<"blog">) {
   );
   let svg = timeline.svg;
 
-  // Flag on the post's own bar, flipped to the left near the right edge
   const x = timeline.xOf(post);
   const label = `${formatDate(post.data.date)}, ${countWords(post.body).toLocaleString("en-US")} words`;
   const authorWidth = measure(AUTHOR, fonts.sansBold, 21);

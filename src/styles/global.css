@@ -4,7 +4,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme{
-  /* Light mode defaults */
   --color-background: #ffffff;
   --color-primary: #1a1a1a;
   --color-secondary: #2563eb;
@@ -24,7 +23,6 @@
   --color-tag-bg: #18181b;
   --color-tag-text: #ffffff;
 
-  /* Callout colors */
   --color-callout-note-bg: var(--color-aside);
   --color-callout-note-text: var(--color-primary);
 
@@ -133,7 +131,7 @@ html.dark {
  * Shared prose look (blog posts, reading notes, callouts).
  * This block is emitted after @tailwindcss/typography's defaults, so equal-specificity
  * selectors here win. Per-component `prose-*:` modifiers are emitted earlier, so don't
- * restyle here what a component tweaks with a modifier (e.g. ReadingEntry's prose-p).
+ * restyle here what a component tweaks with a modifier (e.g. ReadingEntry's prose-blockquote).
  */
 @layer utilities {
   .prose {
@@ -188,7 +186,6 @@ html.dark {
     margin-top: 0.25em;
     margin-bottom: 0.25em;
   }
-  /* A lead-in line ("Some learnings:") sits right above its list. */
   .prose :where(p:has(+ ul, + ol)):not(:where(.not-prose, .not-prose *)) {
     margin-bottom: 0.5em;
   }

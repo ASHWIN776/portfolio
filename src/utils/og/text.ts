@@ -18,7 +18,6 @@ export const fonts = {
 };
 
 interface TextOptions {
-  /** Letter spacing in em */
   tracking?: number;
   anchor?: "start" | "middle" | "end";
 }
@@ -79,11 +78,9 @@ export function truncate(s: string, font: Font, size: number, width: number, tra
   while (cut && measure(`${cut}…`, font, size, tracking) > width) {
     cut = cut.slice(0, -1);
   }
-  // Prefer ending on a whole word
   return `${cut.replace(/[\s,–]+\S*$/, "")}…`;
 }
 
-/** Breaks text into `count` lines of similar length, avoiding a lone last word. */
 function balance(s: string, font: Font, size: number, width: number, tracking: number, count: number) {
   const words = s.split(" ");
   let bestCost = Infinity;
