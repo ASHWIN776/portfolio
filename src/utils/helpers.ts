@@ -1,7 +1,5 @@
-export const getFormattedDate = (date: Date) => {
-  const strDate = date.toString().split(" ")
-  return `${strDate[2]} ${strDate[1]} ${strDate[3]}`
-}
+// "27 Dec 2026", in UTC because frontmatter dates are parsed as UTC midnight
+export const getFormattedDate = (date: Date) => date.toUTCString().slice(5, 16)
 
 export function calculateDuration(start: string, end: string | undefined): string {
   const startDate = new Date(start);

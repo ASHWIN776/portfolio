@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import { Check, Link } from "@lucide/astro";
 import Callout from "./Callout.astro";
 import TagLinks from "./TagLinks.astro";
+import { getFormattedDate } from "../utils/helpers";
 
 interface Props {
     entry: CollectionEntry<"reading">;
@@ -12,11 +13,7 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const domain = new URL(entry.data.url).hostname.replace(/^www\./, "");
-const shortDate = entry.data.date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    timeZone: "UTC",
-});
+const formattedDate = getFormattedDate(entry.data.date);
 ---
 
 <article id={entry.id} class="flex flex-col gap-y-6 scroll-mt-8">
@@ -43,7 +40,7 @@ const shortDate = entry.data.date.toLocaleDateString("en-GB", {
                     <Link class="copy-icon size-3.5" />
                     <Check class="check-icon hidden size-3.5 text-callout-success-text" />
                 </button>
-                <span class="text-muted text-xs font-mono">{shortDate}</span>
+                <span class="text-muted text-xs font-mono">{formattedDate}</span>
             </div>
         </div>
         <p class="text-muted text-xs font-mono -mt-1">
