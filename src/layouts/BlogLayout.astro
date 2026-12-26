@@ -51,19 +51,19 @@ const social = {
         <a href="/blog" class="link text-sm">← Back</a>
 
         <h1 class="text-2xl">{frontmatter.title}</h1>
-        <div class="text-muted text-sm flex gap-x-1">
+        <div class="text-muted text-sm flex flex-col gap-y-1 sm:flex-row sm:gap-x-1">
           <span>
             {getFormattedDate(frontmatter.date)}
           </span>
-          <span>
+          <span class="hidden sm:inline">
             &middot;
           </span>
         {
         frontmatter.tags.length > 0 ? (
-          <div class="flex gap-x-2">[
+          <div class="flex flex-wrap gap-x-2">[
             {
               frontmatter.tags.map((tag: string) => (
-                <a href={`/blog/tags/${tagToSlug(tag)}`} class="link">
+                <a href={`/blog/tags/${tagToSlug(tag)}`} class="link whitespace-nowrap">
                   #{tag}
                 </a>
               ))
