@@ -6,6 +6,7 @@ import Tag from "./Tag.astro";
 import Github from "./icons/socials/Github.astro";
 import Prose from './Prose.astro';
 import { Image } from 'astro:assets';
+import { COLUMN_SIZES, COLUMN_WIDTHS } from '../utils/image-sizes.mjs';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -54,7 +55,7 @@ const markdownDescription = marked.parse(project.description);
     </Prose>
     
     <div>
-      <Image src={project.cover} alt={`image of ${project.name}`} class="rounded-md border border-surface dark:border-background" />
+      <Image src={project.cover} widths={COLUMN_WIDTHS} sizes={COLUMN_SIZES} alt={`image of ${project.name}`} class="rounded-md border border-surface dark:border-background" />
     </div>
   </div>
 </div>
