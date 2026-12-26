@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 
 import sitemap from '@astrojs/sitemap';
+import remarkFigure from './src/utils/remark-figure.mjs';
+import remarkPele from './src/utils/remark-pele.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,5 +14,8 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
   site: "https://ashwin.im",
+  markdown: {
+    remarkPlugins: [remarkFigure, remarkPele]
+  },
   integrations: [mdx(), sitemap()]
 });

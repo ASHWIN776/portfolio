@@ -200,6 +200,9 @@ html.dark {
   .prose :where(img):not(:where(.not-prose, .not-prose *)) {
     border-radius: var(--radius-md);
   }
+  .prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {
+    text-align: center;
+  }
 
   .prose :where(aside):not(:where(.not-prose, .not-prose *)) {
     @apply bg-aside p-3 rounded-lg;
@@ -220,4 +223,36 @@ html.dark {
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+}
+
+/* Pele mermaid diagrams (rendered at build time by src/utils/remark-pele.mjs) */
+/* Pele paints no background of its own (--pele-bg only fills label plates and line casings),
+   so the figure is the card and --pele-bg matches it. Every colour is a site variable, so
+   the diagram follows the light/dark toggle without re-rendering. */
+.pele-diagram {
+  margin: 2rem 0;
+  padding: 1.5rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-aside);
+  border: 1px solid var(--color-divider-soft);
+  border-radius: 0.75rem;
+}
+.pele-diagram figcaption {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+.pele {
+  --pele-bg: var(--color-aside);
+  --pele-fg: var(--color-primary);
+  --pele-muted: var(--color-muted);
+  --pele-line: var(--color-subtle);
+  --pele-surface: var(--color-background);
+  --pele-surface-alt: var(--color-surface);
+  --pele-border: var(--color-divider);
+  --pele-accent: var(--color-secondary);
+  --pele-font: var(--font-sans);
 }
