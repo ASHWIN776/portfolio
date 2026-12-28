@@ -20,19 +20,19 @@ const markdownDescription = marked.parse(project.description);
 <div class="flex flex-col gap-y-3">
   <div class="flex justify-between items-start">
     <div class="flex flex-col gap-y-1">
-      <h2 class="text-xl" id={project.name}>
+      <h2 class="text-lg sm:text-xl" id={project.name}>
         {
           project.links.youtube || project.links.live
-          ? 
+          ?
             <a href={project.links.youtube || project.links.live} class="link" target="_blank" rel= "noopener noreferrer">{project.name}</a>
-          : 
+          :
             project.name
         }
       </h2>
       <p class="text-gray-400 text-xs">{project.date}</p>
     </div>
     {
-      project.links.github 
+      project.links.github
       ?
         <ResourceLink link={project.links.github}>
           <Github />
@@ -53,7 +53,7 @@ const markdownDescription = marked.parse(project.description);
     <Prose>
       <span class="text-sm" set:html={markdownDescription} />
     </Prose>
-    
+
     <div>
       <Image src={project.cover} widths={COLUMN_WIDTHS} sizes={COLUMN_SIZES} alt={`image of ${project.name}`} class="rounded-md border border-surface dark:border-background" />
     </div>

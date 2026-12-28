@@ -7,7 +7,7 @@ const { pageTitle } = Astro.props
 const isHome = pageTitle.toLowerCase() === "home"
 
 const navLinks = [
-  { label: isHome ? "Home" : "Ashwin Anil", shortLabel: isHome ? undefined : "A.A", href: "/", pageTitle: "home" },
+  { label: isHome ? "Home" : "Ashwin Anil", href: "/", pageTitle: "home" },
   { label: "Projects", href: "/projects", pageTitle: "projects" },
   { label: "Blog", href: "/blog", pageTitle: "blog" },
   { label: "Reading", href: "/reading", pageTitle: "reading" }
@@ -20,7 +20,7 @@ const navLinks = [
       link={navLinks[0]} 
       isActive={pageTitle.toLowerCase() === navLinks[0].pageTitle.toLowerCase()}
     />
-    <div class="flex gap-x-6 items-center">
+    <div class="flex gap-x-4 sm:gap-x-6 items-center">
       {
         navLinks.slice(1).map(link => (
           <NavLink

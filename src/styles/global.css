@@ -102,7 +102,7 @@ html.dark {
   }
 
   body {
-    @apply text-primary bg-background;
+    @apply text-primary bg-background text-[0.875rem] sm:text-[1rem];
   }
 
   /* Preflight resets heading sizes to `inherit`; set a size with text-* where needed. */
@@ -175,6 +175,23 @@ html.dark {
   }
   .prose :where(h6):not(:where(.not-prose, .not-prose *)) {
     color: var(--color-muted);
+  }
+
+  /* Phones: 14px body, headings 2px smaller than on larger screens. */
+  @media (width < 40rem) {
+    .prose {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+      font-size: calc(20em / 14);
+    }
+    .prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+      font-size: calc(17em / 14);
+    }
+    .prose :where(h4):not(:where(.not-prose, .not-prose *)) {
+      font-size: calc(15em / 14);
+    }
   }
 
   /* Tighter lists. The default 1.25em top margin swallows the paragraph's margin. */
